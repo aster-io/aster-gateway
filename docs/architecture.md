@@ -14,3 +14,38 @@ Initial responsibilities:
 The gateway is intentionally kept stateless.
 
 Stateful processing will be introduced in downstream components.
+```
+
+                    ┌─────────────────────┐
+                    │    Applications     │
+                    │                     │
+                    │  Go / Java / Python │
+                    └──────────┬──────────┘
+                               │
+                               │ OTLP
+                               ▼
+                    ┌─────────────────────┐
+                    │   Aster Gateway     │
+                    │        Go           │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   Aster Router      │
+                    │                     │
+                    │ sampling             │
+                    │ filtering            │
+                    │ enrichment           │
+                    │ routing              │
+                    └──────────┬──────────┘
+                               │
+                 ┌─────────────┼──────────────┐
+                 ▼             ▼              ▼
+              Kafka          Tempo           Loki
+                 │
+                 ▼
+          Aster Workers
+                 │
+                 ▼
+          Object Storage
+```
